@@ -79,7 +79,7 @@ function styleFor(styles,key){
 }
 function typeCls(styles,key){
   const x=styleFor(styles,key);
-  return isHeading(x.type)?`pc-type-${x.type}`:`pc-type-${x.type} pc-w-${x.weight}`;
+  return isHeading(x.type)?`pt-${x.type}`:`pt-${x.type} pw-${x.weight}`;
 }
 function typeTag(styles,key){
   const x=styleFor(styles,key);
@@ -107,54 +107,54 @@ function esc(v){
 function calcMarkup(t,styles){
   const C=k=>typeCls(styles,k), T=k=>typeTag(styles,k);
   const desc=String(t.top_performer_description||"").trim();
-  const tip=desc?`<span class="prov-calc__tip"><button class="prov-calc__info" type="button" data-tip-trigger aria-label="${esc(t.top_performer_label)}: ${esc(desc)}" aria-expanded="false"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="8.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M7.9 7.7a2.15 2.15 0 1 1 3 2c-.6.3-.9.7-.9 1.3v.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="10" cy="14.1" r=".95" fill="currentColor"/></svg></button><span class="prov-calc__tooltip ${C("top_performer_description")}" role="tooltip" data-tooltip>${esc(desc)}</span></span>`:"";
-  const sheet=desc?`<div class="prov-calc__sheet" data-sheet hidden>
-<div class="prov-calc__sheet-backdrop" data-sheet-close></div>
-<div class="prov-calc__sheet-panel" role="dialog" aria-modal="true" data-sheet-panel>
-<span class="prov-calc__sheet-handle" aria-hidden="true"></span>
-<button class="prov-calc__sheet-x" type="button" data-sheet-close aria-label="${esc(t.tooltip_close||"Close")}"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
-<h4 class="prov-calc__sheet-title" data-sheet-title>${esc(t.top_performer_label)}</h4>
-<p class="prov-calc__sheet-text">${esc(desc)}</p>
-<button class="prov-calc__sheet-close ${C("tooltip_close")}" type="button" data-sheet-close>${esc(t.tooltip_close||"Close")}</button>
+  const tip=desc?`<span class="pc-tip"><button class="pc-info" type="button" data-tip-trigger aria-label="${esc(t.top_performer_label)}" aria-expanded="false"></button><span class="pc-tooltip ${C("top_performer_description")}" role="tooltip" data-tooltip>${esc(desc)}</span></span>`:"";
+  const sheet=desc?`<div class="pc-sheet" data-sheet hidden>
+<div class="pc-sheet-backdrop" data-sheet-close></div>
+<div class="pc-sheet-panel" role="dialog" aria-modal="true" data-sheet-panel>
+<span class="pc-sheet-handle" aria-hidden="true"></span>
+<button class="pc-sheet-x" type="button" data-sheet-close aria-label="${esc(t.tooltip_close||"Close")}"></button>
+<h4 class="pc-sheet-title" data-sheet-title>${esc(t.top_performer_label)}</h4>
+<p class="pc-sheet-text">${esc(desc)}</p>
+<button class="pc-sheet-close ${C("tooltip_close")}" type="button" data-sheet-close>${esc(t.tooltip_close||"Close")}</button>
 </div>
 </div>`:"";
-  return `<div class="prov-calc__wrap">
-<header class="prov-calc__intro">
-<${T("title")} class="prov-calc__title ${C("title")}">${esc(t.title)}</${T("title")}>
-<${T("subtitle")} class="prov-calc__subtitle ${C("subtitle")}">${esc(t.subtitle)}</${T("subtitle")}>
+  return `<div class="pc-wrap">
+<header class="pc-intro">
+<${T("title")} class="pc-title ${C("title")}">${esc(t.title)}</${T("title")}>
+<${T("subtitle")} class="pc-subtitle ${C("subtitle")}">${esc(t.subtitle)}</${T("subtitle")}>
 </header>
-<div class="prov-calc__box">
-<div class="prov-calc__controls">
-<${T("client_question")} class="prov-calc__question ${C("client_question")}" data-question>${esc(t.client_question)}</${T("client_question")}>
-<div class="prov-calc__slider-row">
-<button class="prov-calc__step" type="button" data-step="minus" aria-label="−"><span aria-hidden="true">-</span></button>
-<input class="prov-calc__range" type="range" min="0" max="0" value="0" step="1" data-range aria-label="${esc(t.client_question)}">
-<button class="prov-calc__step" type="button" data-step="plus" aria-label="+"><span aria-hidden="true">+</span></button>
+<div class="pc-box">
+<div class="pc-controls">
+<${T("client_question")} class="pc-question ${C("client_question")}" data-question>${esc(t.client_question)}</${T("client_question")}>
+<div class="pc-slider-row">
+<button class="pc-step" type="button" data-step="minus" aria-label="−"><span aria-hidden="true">-</span></button>
+<input class="pc-range" type="range" min="0" max="0" value="0" step="1" data-range aria-label="${esc(t.client_question)}">
+<button class="pc-step" type="button" data-step="plus" aria-label="+"><span aria-hidden="true">+</span></button>
 </div>
-<div class="prov-calc__scale"><span class="${C("slider_min_label")}">${esc(t.slider_min_label)}</span><span class="${C("slider_max_label")}">${esc(t.slider_max_label)}</span></div>
-<dl class="prov-calc__stats">
-<div class="prov-calc__stat"><dt class="${C("clients_label")}">${esc(t.clients_label)}</dt><dd data-clients></dd></div>
-<div class="prov-calc__stat"><dt class="${C("time_label")}">${esc(t.time_label)}</dt><dd data-time></dd></div>
+<div class="pc-scale"><span class="${C("slider_min_label")}">${esc(t.slider_min_label)}</span><span class="${C("slider_max_label")}">${esc(t.slider_max_label)}</span></div>
+<dl class="pc-stats">
+<div class="pc-stat"><dt class="${C("clients_label")}">${esc(t.clients_label)}</dt><dd data-clients></dd></div>
+<div class="pc-stat"><dt class="${C("time_label")}">${esc(t.time_label)}</dt><dd data-time></dd></div>
 </dl>
 </div>
-<div class="prov-calc__result">
-<div class="prov-calc__badge ${C("badge")}">${esc(t.badge)}</div>
-<div class="prov-calc__card">
-<div class="prov-calc__card-head"><${T("commission_title")} class="prov-calc__card-title ${C("commission_title")}">${esc(t.commission_title)}</${T("commission_title")}><span data-time></span></div>
-<div class="prov-calc__card-body">
-<div class="prov-calc__amounts" aria-live="polite">
-<div class="prov-calc__amount prov-calc__amount--main"><span class="${C("monthly_commission")}">${esc(t.monthly_commission)}</span><strong data-commission></strong></div>
-<div class="prov-calc__amount prov-calc__amount--top"><span class="prov-calc__amount-label ${C("top_performer_label")}">${esc(t.top_performer_label)}${tip}</span><strong data-top></strong></div>
+<div class="pc-result">
+<div class="pc-badge ${C("badge")}">${esc(t.badge)}</div>
+<div class="pc-card">
+<div class="pc-card-head"><${T("commission_title")} class="pc-card-title ${C("commission_title")}">${esc(t.commission_title)}</${T("commission_title")}><span data-time></span></div>
+<div class="pc-card-body">
+<div class="pc-amounts" aria-live="polite">
+<div class="pc-amount pc-amount--main"><span class="${C("monthly_commission")}">${esc(t.monthly_commission)}</span><strong data-commission></strong></div>
+<div class="pc-amount pc-amount--top"><span class="pc-amount-label ${C("top_performer_label")}">${esc(t.top_performer_label)}${tip}</span><strong data-top></strong></div>
 </div>
-<ul class="prov-calc__benefits prov-calc__benefits--card ${C("benefits_items")}" data-benefits></ul>
-<a class="prov-calc__cta ${C("cta_text")}" href="${esc(t.cta_url||"#")}" target="${esc(t.cta_target||"_blank")}" rel="noopener">${esc(t.cta_text)}</a>
+<ul class="pc-benefits pc-benefits--card ${C("benefits_items")}" data-benefits></ul>
+<a class="pc-cta ${C("cta_text")}" href="${esc(t.cta_url||"#")}" target="${esc(t.cta_target||"_blank")}" rel="noopener">${esc(t.cta_text)}</a>
 </div>
 </div>
 </div>
-<${T("note")} class="prov-calc__note ${C("note")}">${esc(t.note)}</${T("note")}>
-<div class="prov-calc__more" data-benefits-block>
-<${T("benefits_title")} class="prov-calc__more-title ${C("benefits_title")}">${esc(t.benefits_title||"What else you get")}</${T("benefits_title")}>
-<ul class="prov-calc__benefits prov-calc__benefits--list ${C("benefits_items")}" data-benefits></ul>
+<${T("note")} class="pc-note ${C("note")}">${esc(t.note)}</${T("note")}>
+<div class="pc-more" data-benefits-block>
+<${T("benefits_title")} class="pc-more-title ${C("benefits_title")}">${esc(t.benefits_title||"What else you get")}</${T("benefits_title")}>
+<ul class="pc-benefits pc-benefits--list ${C("benefits_items")}" data-benefits></ul>
 </div>
 </div>
 ${sheet}
@@ -165,79 +165,10 @@ ${sheet}
    Calculator runtime - serialised into the exported HTML.
    Must stay self-contained (no references to generator code).
    ========================================================= */
-function provCalcRuntime(root, cfg){
-  var tiers=cfg.tiers||[], benefits=cfg.benefits||[];
-  var ICON='<svg class="prov-calc__check" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="8.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M6.3 10.2l2.5 2.5 4.9-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  var range=root.querySelector('[data-range]'),minus=root.querySelector('[data-step="minus"]'),plus=root.querySelector('[data-step="plus"]');
-  function money(v){
-    try{return new Intl.NumberFormat(cfg.locale,{style:'currency',currency:cfg.currency,maximumFractionDigits:0}).format(Number(v)||0);}
-    catch(e){return (Number(v)||0).toLocaleString(cfg.locale)+' '+cfg.currency;}
-  }
-  function setAll(sel,text){var els=root.querySelectorAll(sel);for(var i=0;i<els.length;i++)els[i].textContent=text;}
-  function renderBenefits(){
-    var lists=root.querySelectorAll('[data-benefits]');
-    for(var i=0;i<lists.length;i++){
-      lists[i].innerHTML='';
-      benefits.forEach(function(b){var li=document.createElement('li');li.className='prov-calc__benefit';li.innerHTML=ICON;var s=document.createElement('span');s.textContent=b;li.appendChild(s);lists[i].appendChild(li);});
-      lists[i].hidden=!benefits.length;
-    }
-    var block=root.querySelector('[data-benefits-block]');if(block)block.hidden=!benefits.length;
-  }
-  function update(){
-    var max=Math.max(0,tiers.length-1);
-    range.min=0;range.max=max;range.step=1;
-    var i=Math.max(0,Math.min(max,Math.round(+range.value||0)));
-    range.value=i;
-    var t=tiers[i]||{range:'',time:'',commission:0,top:0};
-    range.style.setProperty('--prov-pct',(max?i/max*100:100)+'%');
-    setAll('[data-clients]',t.range||'');
-    setAll('[data-time]',t.time||'');
-    setAll('[data-commission]',money(t.commission));
-    setAll('[data-top]',money(t.top));
-    range.setAttribute('aria-valuetext',[t.time,t.range].filter(Boolean).join(', '));
-    minus.disabled=i<=0;plus.disabled=i>=max;
-    root.dispatchEvent(new CustomEvent('provcalc:change',{detail:{index:i,tier:t}}));
-  }
-  minus.addEventListener('click',function(){range.value=+range.value-1;update();});
-  plus.addEventListener('click',function(){range.value=+range.value+1;update();});
-  range.addEventListener('input',update);
-  function setData(t,b){if(t&&t.length)tiers=t;if(b)benefits=b;renderBenefits();update();}
-  if(cfg.dataUrl&&cfg.dataUrl.indexOf('PASTE_')!==0&&window.fetch){
-    fetch(cfg.dataUrl,{cache:'no-store'}).then(function(r){return r.arrayBuffer();}).then(function(buf){
-      var X=window.XLSX;if(!X)throw new Error('SheetJS not loaded');
-      var wb=X.read(new Uint8Array(buf),{type:'array'}),nt=null,nb=null;
-      if(wb.Sheets.Tiers){nt=X.utils.sheet_to_json(wb.Sheets.Tiers,{header:1,blankrows:false}).slice(1).filter(function(r){return r&&r[0]!==undefined&&r[0]!=='';}).map(function(r){return{range:String(r[0]||''),time:String(r[1]||''),commission:+r[2]||0,top:+r[3]||0};});}
-      if(wb.Sheets.Benefits){nb=X.utils.sheet_to_json(wb.Sheets.Benefits,{header:1,blankrows:false}).slice(1).map(function(r){return String((r&&r[0])||'').trim();}).filter(Boolean);if(!nb.length)nb=null;}
-      range.value=0;setData(nt,nb);
-    }).catch(function(e){console.error('[Prov Calculator] XLSX load failed',e);});
-  }
-  /* Top performer tooltip: desktop = hover/focus tooltip, mobile = bottom sheet */
-  var tipBtn=root.querySelector('[data-tip-trigger]'),tipBox=root.querySelector('[data-tooltip]'),sheet=root.querySelector('[data-sheet]');
-  if(tipBtn&&tipBox&&sheet){
-    var uid='pc'+Math.random().toString(36).slice(2,9);
-    tipBox.id=uid+'-tip';tipBtn.setAttribute('aria-describedby',tipBox.id);
-    var sheetTitle=sheet.querySelector('[data-sheet-title]'),panel=sheet.querySelector('[data-sheet-panel]');
-    sheetTitle.id=uid+'-title';panel.setAttribute('aria-labelledby',sheetTitle.id);
-    var isMobile=function(){return root.clientWidth<800;};
-    var setTip=function(open){root.classList.toggle('prov-calc--tip-open',open);tipBtn.setAttribute('aria-expanded',open?'true':'false');};
-    var openSheet=function(){sheet.hidden=false;tipBtn.setAttribute('aria-expanded','true');requestAnimationFrame(function(){sheet.classList.add('is-open');});var x=sheet.querySelector('.prov-calc__sheet-x');if(x)x.focus();};
-    var closeSheet=function(){sheet.classList.remove('is-open');tipBtn.setAttribute('aria-expanded','false');sheet.hidden=true;tipBtn.focus();};
-    tipBtn.addEventListener('click',function(e){e.stopPropagation();if(isMobile())openSheet();else setTip(!root.classList.contains('prov-calc--tip-open'));});
-    var closers=sheet.querySelectorAll('[data-sheet-close]');for(var c=0;c<closers.length;c++)closers[c].addEventListener('click',closeSheet);
-    document.addEventListener('click',function(e){if(tipBtn.isConnected&&!tipBtn.contains(e.target))setTip(false);});
-    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&tipBtn.isConnected){setTip(false);if(!sheet.hidden)closeSheet();}});
-    sheet.addEventListener('keydown',function(e){
-      if(e.key!=='Tab')return;
-      var f=panel.querySelectorAll('button');if(!f.length)return;
-      var first=f[0],last=f[f.length-1];
-      if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
-      else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
-    });
-  }
-  range.max=Math.max(0,tiers.length-1);range.value=cfg.index||0;
-  renderBenefits();update();
-  return {update:update,setData:setData};
-}
+/* Calculator runtime - minified build of runtime.src.js.
+   The same code runs in the Live Preview and in the exported HTML. */
+const RUNTIME_MIN = "function(e,t){var n=t.tiers||[],a=t.benefits||[],r=e.querySelector(\"[data-range]\"),i=e.querySelector('[data-step=\"minus\"]'),o=e.querySelector('[data-step=\"plus\"]');function l(e){try{return new Intl.NumberFormat(t.locale,{style:\"currency\",currency:t.currency,maximumFractionDigits:0}).format(Number(e)||0)}catch(n){return(Number(e)||0).toLocaleString(t.locale)+\" \"+t.currency}}function c(t,n){for(var a=e.querySelectorAll(t),r=0;r<a.length;r++)a[r].textContent=n}function s(){for(var t=e.querySelectorAll(\"[data-benefits]\"),n=0;n<t.length;n++)t[n].innerHTML=\"\",a.forEach(function(e){var a=document.createElement(\"li\");a.className=\"pc-benefit\";var r=document.createElement(\"span\");r.textContent=e,a.appendChild(r),t[n].appendChild(a)}),t[n].hidden=!a.length;var r=e.querySelector(\"[data-benefits-block]\");r&&(r.hidden=!a.length)}function d(){var t=Math.max(0,n.length-1);r.min=0,r.max=t,r.step=1;var a=Math.max(0,Math.min(t,Math.round(+r.value||0)));r.value=a;var s=n[a]||{range:\"\",time:\"\",commission:0,top:0};r.style.setProperty(\"--prov-pct\",(t?a/t*100:100)+\"%\"),c(\"[data-clients]\",s.range||\"\"),c(\"[data-time]\",s.time||\"\"),c(\"[data-commission]\",l(s.commission)),c(\"[data-top]\",l(s.top)),r.setAttribute(\"aria-valuetext\",[s.time,s.range].filter(Boolean).join(\", \")),i.disabled=a<=0,o.disabled=a>=t,e.dispatchEvent(new CustomEvent(\"provcalc:change\",{detail:{index:a,tier:s}}))}function u(e,t){e&&e.length&&(n=e),t&&(a=t),s(),d()}i.addEventListener(\"click\",function(){r.value=+r.value-1,d()}),o.addEventListener(\"click\",function(){r.value=+r.value+1,d()}),r.addEventListener(\"input\",d),t.dataUrl&&0!==t.dataUrl.indexOf(\"PASTE_\")&&window.fetch&&function(e){if(window.XLSX)return e();var t=window.__provXq;if(t)t.push(e);else{t=window.__provXq=[e];var n=document.createElement(\"script\");n.src=\"https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js\",n.onload=function(){for(var e=0;e<t.length;e++)t[e]()},n.onerror=function(){console.error(\"[Prov Calculator] SheetJS load failed\")},document.head.appendChild(n)}}(function(){fetch(t.dataUrl,{cache:\"no-store\"}).then(function(e){return e.arrayBuffer()}).then(function(e){var t=window.XLSX;if(!t)throw new Error(\"SheetJS not loaded\");var n=t.read(new Uint8Array(e),{type:\"array\"}),a=null,i=null;n.Sheets.Tiers&&(a=t.utils.sheet_to_json(n.Sheets.Tiers,{header:1,blankrows:!1}).slice(1).filter(function(e){return e&&void 0!==e[0]&&\"\"!==e[0]}).map(function(e){return{range:String(e[0]||\"\"),time:String(e[1]||\"\"),commission:+e[2]||0,top:+e[3]||0}})),n.Sheets.Benefits&&((i=t.utils.sheet_to_json(n.Sheets.Benefits,{header:1,blankrows:!1}).slice(1).map(function(e){return String(e&&e[0]||\"\").trim()}).filter(Boolean)).length||(i=null)),r.value=0,u(a,i)}).catch(function(e){console.error(\"[Prov Calculator] XLSX load failed\",e)})});var f=e.querySelector(\"[data-tip-trigger]\"),h=e.querySelector(\"[data-tooltip]\"),v=e.querySelector(\"[data-sheet]\");if(f&&h&&v){var p=\"pc\"+Math.random().toString(36).slice(2,9);h.id=p+\"-tip\",f.setAttribute(\"aria-describedby\",h.id);var m=v.querySelector(\"[data-sheet-title]\"),y=v.querySelector(\"[data-sheet-panel]\");m.id=p+\"-title\",y.setAttribute(\"aria-labelledby\",m.id);var g=function(t){e.classList.toggle(\"pc-open\",t),f.setAttribute(\"aria-expanded\",t?\"true\":\"false\")},S=function(){v.classList.remove(\"is-open\"),f.setAttribute(\"aria-expanded\",\"false\"),v.hidden=!0,f.focus()};f.addEventListener(\"click\",function(t){t.stopPropagation(),\"none\"===getComputedStyle(h).display?function(){v.hidden=!1,f.setAttribute(\"aria-expanded\",\"true\"),requestAnimationFrame(function(){v.classList.add(\"is-open\")});var e=v.querySelector(\".pc-sheet-x\");e&&e.focus()}():g(!e.classList.contains(\"pc-open\"))});for(var b=v.querySelectorAll(\"[data-sheet-close]\"),w=0;w<b.length;w++)b[w].addEventListener(\"click\",S);document.addEventListener(\"click\",function(e){f.isConnected&&!f.contains(e.target)&&g(!1)}),document.addEventListener(\"keydown\",function(e){\"Escape\"===e.key&&f.isConnected&&(g(!1),v.hidden||S())}),v.addEventListener(\"keydown\",function(e){if(\"Tab\"===e.key){var t=y.querySelectorAll(\"button\");if(t.length){var n=t[0],a=t[t.length-1];e.shiftKey&&document.activeElement===n?(e.preventDefault(),a.focus()):e.shiftKey||document.activeElement!==a||(e.preventDefault(),n.focus())}}})}return r.max=Math.max(0,n.length-1),r.value=t.index||0,s(),d(),{update:d,setData:u}}";
+const provCalcRuntime = new Function('return '+RUNTIME_MIN)();
 
 /* =========================================================
    Calculator CSS - exported to Teamtailor/CMS and injected
@@ -247,182 +178,171 @@ function provCalcRuntime(root, cfg){
    to the width of the CMS column it is placed in.
    ========================================================= */
 const BASE_CSS = `/* Provident commission calculator - generated CSS */
-.prov-calc{
+.pcalc{
   --pc-blue:#0063E8;--pc-blue-hover:#0053C4;--pc-blue-pressed:#0045A3;
   --pc-black:#1A1A1A;--pc-text-2:#4A4A4C;--pc-border:#D3D3D3;--pc-divider:#F3F3F3;--pc-track:#D3D3D3;
   --pc-green:#8CD901;--pc-check:#08B5F7;--pc-disabled-bg:#E9E9E9;--pc-disabled-fg:#A3A3A5;
   --pc-radius:10px;
-  container-type:inline-size;container-name:provcalc;
   width:100%;color:var(--pc-black);background:#fff;
   font-family:'Nunito',Arial,sans-serif;font-size:16px;line-height:1.4;
-  -webkit-font-smoothing:antialiased;
 }
-.prov-calc *,.prov-calc *::before,.prov-calc *::after{box-sizing:border-box}
-/* Neutralise CMS heading/paragraph styles (zero specificity, component rules win) */
-.prov-calc :where(h1,h2,h3,h4,h5,h6,p){color:inherit;text-transform:none;letter-spacing:0}
-.prov-calc__wrap{width:100%;max-width:1280px;margin:0 auto}
+.pcalc *,.pcalc *::before,.pcalc *::after{box-sizing:border-box}
+.pc-wrap{width:100%;max-width:1280px;margin:0 auto}
 
 /* Intro */
-.prov-calc__title{margin:0 0 20px;font-family:var(--company-header-font-family,'Nunito'),'Nunito',Arial,sans-serif;font-weight:600;font-size:clamp(30px,3.6cqw,46px);line-height:1.1;letter-spacing:-.01em;color:var(--pc-black)}
-.prov-calc__subtitle{margin:0 0 26px;font-size:16px;line-height:1.5;color:var(--pc-black)}
+.pc-title{margin:0 0 20px}
+.pc-subtitle{margin:0 0 26px}
 
 /* Outer box */
-.prov-calc__box{
+.pc-box{
   display:grid;grid-template-columns:minmax(0,504fr) minmax(0,550fr);
   grid-template-areas:"controls result" "note result";grid-template-rows:auto 1fr;
-  column-gap:clamp(40px,8cqw,106px);
-  padding:40px clamp(28px,4.7cqw,60px) 48px;
+  column-gap:96px;
+  padding:40px 60px 48px;
   border:1px solid var(--pc-border);border-radius:var(--pc-radius);background:#fff;
 }
-.prov-calc__controls{grid-area:controls;padding-top:8px;min-width:0}
-.prov-calc__result{grid-area:result;position:relative;align-self:start;padding-top:0;min-width:0}
-.prov-calc__note{grid-area:note;align-self:start;margin:44px 0 0;max-width:500px;font-size:11px;line-height:1.5;color:var(--pc-text-2)}
-.prov-calc__more{display:none}
+.pc-controls{grid-area:controls;padding-top:8px;min-width:0}
+.pc-result{grid-area:result;position:relative;align-self:start;min-width:0}
+.pc-note{grid-area:note;align-self:start;margin:44px 0 0;max-width:500px;color:var(--pc-text-2)}
+.pc-more{display:none}
 
 /* Question + slider */
-.prov-calc__question{margin:0 0 30px;font-family:inherit;font-size:22px;font-weight:600;line-height:1.3;color:var(--pc-black)}
-.prov-calc__slider-row{display:flex;align-items:center;gap:16px}
-.prov-calc__step{
+.pc-question{margin:0 0 30px}
+.pc-slider-row{display:flex;align-items:center;gap:16px}
+.pc-step{
   flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;
   width:44px;height:44px;padding:0;border:1.5px solid var(--pc-blue);border-radius:50%;
   background:#fff;color:var(--pc-black);font:600 22px/1 'Nunito',Arial,sans-serif;cursor:pointer;
-  transition:background-color .15s ease,border-color .15s ease,color .15s ease;
+  
 }
-.prov-calc__step span{display:block;transform:translateY(-1px)}
-.prov-calc__step:hover{background:#EAF2FE}
-.prov-calc__step:active{background:#CFE1FB;border-color:var(--pc-blue-pressed)}
-.prov-calc__step:focus-visible{outline:2px solid var(--pc-blue);outline-offset:2px}
-.prov-calc__step:disabled{border-color:var(--pc-border);color:var(--pc-disabled-fg);background:#fff;cursor:default}
-.prov-calc__range{
-  --prov-pct:0%;
-  flex:1 1 auto;width:auto;min-width:0;height:42px;margin:0;padding:0;border:0;border-radius:0;box-shadow:none;background:transparent;
+.pc-step span{display:block;transform:translateY(-1px)}
+.pc-step:hover{background:#EAF2FE}
+.pc-step:active{background:#CFE1FB;border-color:var(--pc-blue-pressed)}
+.pc-step:disabled{border-color:var(--pc-border);color:var(--pc-disabled-fg);background:#fff;cursor:default}
+.pc-range{
+    flex:1 1 auto;width:auto;min-width:0;height:42px;margin:0;padding:0;border:0;border-radius:0;box-shadow:none;background:transparent;
   -webkit-appearance:none;appearance:none;cursor:pointer;
 }
-.prov-calc__range:focus{outline:none}
-.prov-calc__range::-webkit-slider-runnable-track{height:10px;border-radius:999px;background:linear-gradient(90deg,var(--pc-blue) 0,var(--pc-blue) var(--prov-pct),var(--pc-track) var(--prov-pct),var(--pc-track) 100%)}
-.prov-calc__range::-moz-range-track{height:10px;border-radius:999px;background:var(--pc-track)}
-.prov-calc__range::-moz-range-progress{height:10px;border-radius:999px;background:var(--pc-blue)}
-.prov-calc__range::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:42px;height:42px;margin-top:-16px;border-radius:50%;background:#fff;border:4px solid var(--pc-blue);box-shadow:0 1px 4px rgba(0,0,0,.18);transition:box-shadow .15s ease}
-.prov-calc__range::-moz-range-thumb{width:34px;height:34px;border-radius:50%;background:#fff;border:4px solid var(--pc-blue);box-shadow:0 1px 4px rgba(0,0,0,.18)}
-.prov-calc__range:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 4px rgba(0,99,232,.25)}
-.prov-calc__range:focus-visible::-moz-range-thumb{box-shadow:0 0 0 4px rgba(0,99,232,.25)}
-.prov-calc__scale{display:flex;justify-content:space-between;gap:16px;margin:12px 0 34px;font-size:15px;line-height:1.3;color:var(--pc-black)}
+.pc-range:focus{outline:none}
+.pc-range::-webkit-slider-runnable-track{height:10px;border-radius:999px;background:linear-gradient(90deg,var(--pc-blue) 0,var(--pc-blue) var(--prov-pct,0%),var(--pc-track) var(--prov-pct,0%),var(--pc-track) 100%)}
+.pc-range::-moz-range-track{height:10px;border-radius:999px;background:var(--pc-track)}
+.pc-range::-moz-range-progress{height:10px;border-radius:999px;background:var(--pc-blue)}
+.pc-range::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:42px;height:42px;margin-top:-16px;border-radius:50%;background:#fff;border:4px solid var(--pc-blue);box-shadow:0 1px 4px rgba(0,0,0,.18);}
+.pc-range::-moz-range-thumb{width:34px;height:34px;border-radius:50%;background:#fff;border:4px solid var(--pc-blue);box-shadow:0 1px 4px rgba(0,0,0,.18)}
+.pc-range:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 4px rgba(0,99,232,.25)}
+.pc-range:focus-visible::-moz-range-thumb{box-shadow:0 0 0 4px rgba(0,99,232,.25)}
+.pc-scale{display:flex;justify-content:space-between;gap:16px;margin:12px 0 34px}
 
 /* Stats */
-.prov-calc__stats{margin:0;display:grid;gap:18px}
-.prov-calc__stat{display:flex;justify-content:space-between;align-items:baseline;gap:16px;min-width:0}
-.prov-calc__stat dt{font-size:15px;color:var(--pc-black)}
-.prov-calc__stat dd{margin:0;font-size:19px;font-weight:700;text-align:right;white-space:nowrap}
+.pc-stats{margin:0;display:grid;gap:18px}
+.pc-stat{display:flex;justify-content:space-between;align-items:baseline;gap:16px;min-width:0}
+
+.pc-stat dd{margin:0;font-size:19px;font-weight:700;text-align:right;white-space:nowrap}
 
 /* Result card */
-.prov-calc__badge{
-  position:absolute;right:0;top:-27px;z-index:0;
-  padding:5px 16px 15px;border-radius:4px 4px 0 0;background:var(--pc-green);
-  font-size:13px;line-height:19px;font-weight:500;letter-spacing:.01em;text-transform:uppercase;color:var(--pc-black);white-space:nowrap;
-}
-.prov-calc__card{position:relative;z-index:1;border:1px solid var(--pc-border);border-radius:var(--pc-radius);background:#fff}
-.prov-calc__card-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:18px 24px 14px;border-bottom:2px solid var(--pc-divider);font-size:15px}
-.prov-calc__card-title{font-weight:700}
-.prov-calc__card-head [data-time]{white-space:nowrap}
-.prov-calc__card-body{padding:14px 24px 22px}
-.prov-calc__amounts{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px 24px}
-.prov-calc__amount{display:flex;align-items:baseline;gap:6px;font-size:16px}
-.prov-calc__amount strong{font-weight:700;white-space:nowrap}
-.prov-calc__amount--main strong{font-size:24px;line-height:1.1}
-.prov-calc__amount--top strong{font-size:18px}
+.pc-badge{position:absolute;right:0;top:-27px;z-index:0;
+  padding:5px 16px 15px;border-radius:4px 4px 0 0;background:var(--pc-green);white-space:nowrap}
+.pc-card{position:relative;z-index:1;border:1px solid var(--pc-border);border-radius:var(--pc-radius);background:#fff}
+.pc-card-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:18px 24px 14px;border-bottom:2px solid var(--pc-divider);font-size:15px}
+
+.pc-card-head [data-time]{white-space:nowrap}
+.pc-card-body{padding:14px 24px 22px}
+.pc-amounts{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px 24px}
+.pc-amount{display:flex;align-items:baseline;gap:6px}
+.pc-amount strong{font-weight:700;white-space:nowrap}
+.pc-amount--main strong{font-size:24px;line-height:1.1}
+.pc-amount--top strong{font-size:18px}
 
 /* Top performer tooltip (Provident plain tooltip) */
-.prov-calc__amount-label{display:inline-flex;align-items:center;gap:6px}
-.prov-calc__tip{position:relative;display:inline-flex}
-.prov-calc__info{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;margin:-3px -3px -3px 0;padding:0;border:0;border-radius:50%;background:transparent;color:var(--pc-blue);cursor:pointer}
-.prov-calc__info svg{width:18px;height:18px}
-.prov-calc__info:hover{background:#EAF2FE}
-.prov-calc__info:focus-visible{outline:2px solid var(--pc-blue);outline-offset:1px}
-.prov-calc__tooltip{
+.pc-amount-label{display:inline-flex;align-items:center;gap:6px}
+.pc-tip{position:relative;display:inline-flex}
+.pc-info{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;margin:-3px -3px -3px 0;padding:0;border:0;border-radius:50%;background:transparent;color:var(--pc-blue);cursor:pointer}
+.pc-info::before{content:"?";width:15px;height:15px;border:1.5px solid;border-radius:50%;font:800 11px/12px Nunito,Arial,sans-serif;text-align:center}
+.pc-info:hover{background:#EAF2FE}
+.pc-tooltip{
   position:absolute;right:-8px;bottom:calc(100% + 8px);z-index:5;
   width:max-content;max-width:280px;padding:8px 10px;
-  border:1px solid var(--pc-border);border-radius:4px;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.12);
-  font-size:12px;font-weight:400;line-height:1.45;color:var(--pc-black);text-align:left;white-space:normal;
+  border:1px solid var(--pc-border);border-radius:4px;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.12);text-align:left;white-space:normal;
   opacity:0;visibility:hidden;transform:translateY(2px);transition:opacity .12s ease,transform .12s ease,visibility .12s;pointer-events:none;
 }
-.prov-calc__tip:hover .prov-calc__tooltip,
-.prov-calc__info:focus-visible + .prov-calc__tooltip,
-.prov-calc--tip-open .prov-calc__tooltip{opacity:1;visibility:visible;transform:none}
+.pc-tip:hover .pc-tooltip,
+.pc-info:focus-visible + .pc-tooltip,
+.pc-open .pc-tooltip{opacity:1;visibility:visible;transform:none}
 
 /* Mobile bottom sheet for the tooltip */
-.prov-calc__sheet{position:fixed;inset:0;z-index:1000}
-.prov-calc__sheet[hidden]{display:none}
-.prov-calc__sheet-backdrop{position:absolute;inset:0;background:rgba(26,26,26,.45);opacity:0;transition:opacity .2s ease}
-.prov-calc__sheet-panel{
+.pc-sheet{position:fixed;inset:0;z-index:1000}
+.pc-sheet[hidden]{display:none}
+.pc-sheet-backdrop{position:absolute;inset:0;background:rgba(26,26,26,.45);opacity:0;transition:opacity .2s ease}
+.pc-sheet-panel{
   position:absolute;left:0;right:0;bottom:0;max-height:80%;overflow:auto;
   padding:12px 16px 12px;border-radius:16px 16px 0 0;background:#fff;box-shadow:0 -4px 16px rgba(0,0,0,.12);
   transform:translateY(100%);transition:transform .22s ease;
 }
-.prov-calc__sheet.is-open .prov-calc__sheet-backdrop{opacity:1}
-.prov-calc__sheet.is-open .prov-calc__sheet-panel{transform:none}
-.prov-calc__sheet-handle{display:block;width:22px;height:4px;margin:0 auto 14px;border-radius:2px;background:#BDBDBD}
-.prov-calc__sheet-x{position:absolute;top:6px;right:8px;display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--pc-black);cursor:pointer}
-.prov-calc__sheet-x svg{width:18px;height:18px}
-.prov-calc__sheet-title{margin:0 0 12px;font-family:inherit;font-size:16px;font-weight:700}
-.prov-calc__sheet-text{margin:0;font-size:14px;line-height:1.5}
-.prov-calc__sheet-close{display:block;margin:18px auto 0;padding:10px 16px;border:0;background:transparent;color:var(--pc-blue);font:600 15px/1.2 'Nunito',Arial,sans-serif;cursor:pointer}
-.prov-calc__sheet-x:focus-visible,.prov-calc__sheet-close:focus-visible{outline:2px solid var(--pc-blue);outline-offset:2px;border-radius:6px}
+.pc-sheet.is-open .pc-sheet-backdrop{opacity:1}
+.pc-sheet.is-open .pc-sheet-panel{transform:none}
+.pc-sheet-handle{display:block;width:22px;height:4px;margin:0 auto 14px;border-radius:2px;background:#BDBDBD}
+.pc-sheet-x{position:absolute;top:6px;right:8px;display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--pc-black);cursor:pointer}
+.pc-sheet-x::before{content:"\\00d7";font:400 30px/1 Arial,sans-serif}
+.pc-sheet-title{margin:0 0 12px;font-family:inherit;font-size:16px;font-weight:700}
+.pc-sheet-text{margin:0;font-size:14px;line-height:1.5}
+.pc-sheet-close{display:block;margin:18px auto 0;padding:10px 16px;border:0;background:transparent;color:var(--pc-blue);cursor:pointer}
+.pc-step:focus-visible,.pc-info:focus-visible,.pc-sheet-x:focus-visible,.pc-sheet-close:focus-visible{outline:2px solid var(--pc-blue);outline-offset:2px}
 
 /* Benefits */
-.prov-calc__benefits{list-style:none;margin:0;padding:0}
-.prov-calc__benefits--card{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:16px;font-size:13px}
-.prov-calc__benefit{display:flex;align-items:flex-start;gap:8px;line-height:1.4}
-.prov-calc__check{flex:0 0 auto;width:18px;height:18px;color:var(--pc-check)}
-.prov-calc__benefits--card .prov-calc__check{margin-top:-1px}
+.pc-benefits{list-style:none;margin:0;padding:0}
+.pc-benefits--card{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:16px}
+.pc-benefit{display:flex;align-items:flex-start;gap:8px;line-height:1.4}
+.pc-benefit::before{content:"";flex:0 0 18px;height:18px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%2308B5F7' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='10' cy='10' r='8.2'/%3E%3Cpath d='m6.3 10.2 2.5 2.5 5-5'/%3E%3C/svg%3E") no-repeat center/contain}
+.pc-benefits--card .pc-benefit::before{margin-top:-1px}
 
 /* CTA - Provident primary button, large (50px) */
-.prov-calc__cta{
-  display:flex;align-items:center;justify-content:center;
+.pc-cta{display:flex;align-items:center;justify-content:center;
   width:100%;max-width:343px;min-height:50px;margin:22px auto 0;padding:10px 24px;
-  border:2px solid transparent;border-radius:999px;background:var(--pc-blue);color:#fff;
-  font-size:16px;font-weight:600;line-height:1.2;text-align:center;text-decoration:none;
-  transition:background-color .15s ease,border-color .15s ease,box-shadow .15s ease;
-}
-.prov-calc__cta:hover{background:var(--pc-blue-hover);color:#fff}
-.prov-calc__cta:focus-visible{outline:none;background:var(--pc-blue-hover);border-color:#fff;box-shadow:0 0 0 2px var(--pc-blue-hover)}
-.prov-calc__cta:active{background:var(--pc-blue-pressed)}
+  border:2px solid transparent;border-radius:999px;background:var(--pc-blue);color:#fff;text-align:center;text-decoration:none;
+  }
+.pc-cta:hover{background:var(--pc-blue-hover);color:#fff}
+.pc-cta:focus-visible{outline:none;background:var(--pc-blue-hover);border-color:#fff;box-shadow:0 0 0 2px var(--pc-blue-hover)}
+.pc-cta:active{background:var(--pc-blue-pressed)}
 
 /* =========================================================
    Mobile layout (calculator width up to 799px)
    ========================================================= */
-@container provcalc (max-width:799px){
-  .prov-calc__title{margin-bottom:10px;font-size:clamp(22px,6cqw,30px);line-height:1.2}
-  .prov-calc__subtitle{margin:0;padding-bottom:18px;border-bottom:2px solid #E9E9E9;font-size:14px}
-  .prov-calc__box{display:block;padding:20px 0 0;border:0;border-radius:0}
-  .prov-calc__controls{padding-top:0}
-  .prov-calc__question{margin-bottom:14px;font-size:16px}
-  .prov-calc__slider-row{gap:8px}
-  .prov-calc__step{width:36px;height:36px;font-size:20px}
-  .prov-calc__range::-webkit-slider-thumb{width:38px;height:38px;margin-top:-14px}
-  .prov-calc__range::-moz-range-thumb{width:30px;height:30px}
-  .prov-calc__scale{margin:8px 0 22px;font-size:13px}
-  .prov-calc__stats{gap:8px}
-  .prov-calc__stat dt{font-size:16px}
-  .prov-calc__stat dd{font-size:18px}
-  .prov-calc__result{margin-top:48px}
-  .prov-calc__badge{top:-23px;padding:3px 14px 14px;font-size:12px;line-height:18px}
-  .prov-calc__card-head{margin:0 16px;padding:16px 0 12px;font-size:15px}
-  .prov-calc__card-body{padding:12px 16px 16px}
-  .prov-calc__amounts{display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
-  .prov-calc__amount{justify-content:space-between;font-size:15px}
-  .prov-calc__amount--main strong{font-size:24px}
-  .prov-calc__amount--top strong{font-size:16px}
-  .prov-calc__benefits--card{display:none}
-  .prov-calc__tooltip{display:none}
-  .prov-calc__cta{max-width:none;margin-top:14px;font-size:17px}
-  .prov-calc__note{max-width:none;margin:16px 0 0}
-  .prov-calc__more{display:block;margin-top:28px}
-  .prov-calc__more[hidden]{display:none}
-  .prov-calc__more-title{margin:0 0 10px;font-size:15px;font-weight:700;font-family:inherit}
-  .prov-calc__benefits--list{display:grid;gap:10px;font-size:14px}
+@media (max-width:1100px){
+  .pc-box{column-gap:48px;padding:36px 32px 40px}
 }
-@media (prefers-reduced-motion:reduce){.prov-calc *{transition:none!important}}
-.prov-calc__card-title{margin:0}
+@media (max-width:799px){
+  .pc-title{margin-bottom:10px}
+  .pc-subtitle{margin:0;padding-bottom:18px;border-bottom:2px solid #E9E9E9}
+  .pc-box{display:block;padding:20px 0 0;border:0;border-radius:0}
+  .pc-controls{padding-top:0}
+  .pc-question{margin-bottom:14px}
+  .pc-slider-row{gap:8px}
+  .pc-step{width:36px;height:36px;font-size:20px}
+  .pc-range::-webkit-slider-thumb{width:38px;height:38px;margin-top:-14px}
+  .pc-range::-moz-range-thumb{width:30px;height:30px}
+  .pc-scale{margin:8px 0 22px}
+  .pc-stats{gap:8px}
+  
+  .pc-stat dd{font-size:18px}
+  .pc-result{margin-top:48px}
+  .pc-badge{top:-23px;padding:3px 14px 14px}
+  .pc-card-head{margin:0 16px;padding:16px 0 12px}
+  .pc-card-body{padding:12px 16px 16px}
+  .pc-amounts{display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
+  .pc-amount{justify-content:space-between}
+  
+  .pc-amount--top strong{font-size:16px}
+  .pc-benefits--card{display:none}
+  .pc-tooltip{display:none}
+  .pc-cta{max-width:none;margin-top:14px}
+  .pc-note{max-width:none;margin:16px 0 0}
+  .pc-more{display:block;margin-top:28px}
+  .pc-more[hidden]{display:none}
+  .pc-more-title{margin:0 0 10px}
+  .pc-benefits--list{display:grid;gap:10px}
+}
+@media (prefers-reduced-motion:reduce){.pcalc *{transition:none!important}}
+.pc-card-title{margin:0}
 `;
 
 /* Typography classes generated from TYPE_SCALE.
@@ -430,18 +350,40 @@ const BASE_CSS = `/* Provident commission calculator - generated CSS */
    --company-header-font-family; body styles use Nunito.
    Sizes must live in the CSS - Teamtailor only provides the font. */
 function buildTypeCss(){
-  const ff={heading:"var(--company-header-font-family,'Nunito'),'Nunito',Arial,sans-serif",body:"'Nunito',Arial,sans-serif"};
-  let css="\n/* Typography - Provident type scale (desktop) */\n";
+    let css="\n/* Typography - Provident type scale (desktop) */\n";
+  css+=`.pcalc [class*=pt-]{font-family:'Nunito',Arial,sans-serif;text-transform:none;letter-spacing:0}\n.pcalc [class*=pt-h]{font-family:var(--company-header-font-family,'Nunito'),'Nunito',Arial,sans-serif;font-weight:600;color:inherit}\n`;
   let mob="";
   Object.entries(TYPE_SCALE).forEach(([k,v])=>{
-    css+=`.prov-calc .pc-type-${k}{font-family:${ff[v.font]};font-size:${v.size}px;line-height:${v.lh};letter-spacing:${v.caps?".04em":"0"};${v.caps?"text-transform:uppercase;":""}${v.font==="heading"?"font-weight:600;":""}}\n`;
-    if(v.m)mob+=`  .prov-calc .pc-type-${k}{font-size:${v.m}px;line-height:${v.mlh}}\n`;
+    css+=`.pcalc .pt-${k}{font-size:${v.size}px;line-height:${v.lh}${v.caps?";letter-spacing:.04em;text-transform:uppercase":""}}\n`;
+    if(v.m)mob+=`  .pcalc .pt-${k}{font-size:${v.m}px;line-height:${v.mlh}}\n`;
   });
-  WEIGHTS.forEach(([w])=>{css+=`.prov-calc .pc-w-${w}{font-weight:${w}}\n`;});
-  css+=`/* Typography - mobile web sizes */\n@container provcalc (max-width:799px){\n${mob}}\n`;
+  WEIGHTS.forEach(([w])=>{css+=`.pcalc .pw-${w}{font-weight:${w}}\n`;});
+  css+=`/* Typography - mobile web sizes */\n@media (max-width:799px){\n${mob}}\n`;
   return css;
 }
-const CSS = BASE_CSS + buildTypeCss();
+const CSS_SOURCE = BASE_CSS + buildTypeCss();
+
+/* Export CSS: palette variables resolved to literal colours, comments and
+   whitespace removed - compatible with the Teamtailor Custom CSS editor
+   (no @container, clamp(), cqw or :where()). */
+function exportCss(){
+  let css=CSS_SOURCE;
+  const vars={};
+  css=css.replace(/--(pc-[\w-]+):([^;}\n]+);?/g,(m,k,v)=>{vars[k]=v.trim();return "";});
+  css=css.replace(/var\(--(pc-[\w-]+)\)/g,(m,k)=>vars[k]);
+  css=css.replace(/\/\*[\s\S]*?\*\//g,"")
+    .replace(/\s+/g," ")
+    .replace(/\s*([{};,>])\s*/g,"$1")
+    .replace(/;}/g,"}")
+    .replace(/[^{}]+\{\}/g,"")
+    .trim();
+  return "/* Provident calculator - Teamtailor Custom CSS */\n"+css+"\n";
+}
+const CSS = exportCss();
+/* Live Preview: the same rules, but breakpoints follow the preview canvas width
+   (container query) instead of the generator window width. */
+const PREVIEW_CSS = CSS.replace(/@media \(max-width:/g,"@container provcalc (max-width:")
+  + ".pcalc{container-type:inline-size;container-name:provcalc}\n";
 
 function buildTextEditor(){
   const wrap=q("#textFields");
@@ -539,15 +481,31 @@ function renderEditor(){
 
 /* ---------- Live Preview ---------- */
 let previewIndex=0;
+function kb(n){return (n/1024).toFixed(1).replace(".0","")+" KB";}
+function renderSizes(){
+  const box=q("#sizeMeter");if(!box)return;
+  const enc=new TextEncoder();
+  const h=enc.encode(makeHtml()).length,c=enc.encode(CSS).length;
+  const rows=[["HTML block",h,10240,"limit 10 KB per block"],["CSS block",c,10240,"limit 10 KB per block"],["Page total",h+c,20480,"limit 20 KB per page"]];
+  box.innerHTML="";
+  rows.forEach(([name,size,limit,note])=>{
+    const r=document.createElement("div");r.className="size-row";
+    const pct=limit?Math.min(100,size/limit*100):100;
+    if(limit&&size>limit)r.classList.add("is-over");else if(limit&&size>limit*.95)r.classList.add("is-warn");
+    r.innerHTML=`<span>${name}</span><span class="size-bar"><span style="width:${pct}%"></span></span><span class="size-val">${kb(size)}${limit?" / "+kb(limit):""}</span>`;
+    r.title=note;box.appendChild(r);
+  });
+}
 function renderPreview(reset=false){
   if(reset)previewIndex=0;
   previewIndex=Math.min(previewIndex,Math.max(0,state.tiers.length-1));
   q("#previewMeta").textContent=`${state.locale} · ${state.currency}`;
   const root=q("#previewCalc");
   root.innerHTML=calcMarkup(state.texts,state.styles);
-  root.querySelector(".prov-calc__cta").addEventListener("click",e=>e.preventDefault());
+  root.querySelector(".pc-cta").addEventListener("click",e=>e.preventDefault());
   provCalcRuntime(root,{tiers:state.tiers,benefits:state.benefits.filter(Boolean),locale:state.locale,currency:state.currency,index:previewIndex});
   fitPreview();
+  renderSizes();
 }
 q("#previewCalc").addEventListener("provcalc:change",onPreviewChange);
 function onPreviewChange(e){
@@ -575,7 +533,7 @@ function fitPreview(){
 function injectCalcCss(){
   let s=q("#calcStyles");
   if(!s){s=document.createElement("style");s.id="calcStyles";document.head.appendChild(s);}
-  s.textContent=CSS;
+  s.textContent=PREVIEW_CSS;
 }
 
 const previewRO=new ResizeObserver(()=>fitPreview());previewRO.observe(q(".preview-frame"));previewRO.observe(q("#previewScale"));
@@ -605,22 +563,11 @@ function makeXlsx(){
 
 function makeHtml(){
   const cfg={dataUrl:"PASTE_PUBLIC_XLSX_URL_HERE",locale:state.locale,currency:state.currency,tiers:state.tiers,benefits:state.benefits.filter(Boolean)};
-  const cfgJson=JSON.stringify(cfg,null,0).replace(/</g,"\\u003c").replace('"dataUrl":"PASTE_PUBLIC_XLSX_URL_HERE"','dataUrl:DATA_URL');
-  return `<!-- Generated by Provident Calculator Generator -->
-<section class="prov-calc">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
-${calcMarkup(state.texts,state.styles)}
-<script>
-(function(){
-var DATA_URL='PASTE_PUBLIC_XLSX_URL_HERE';
-var root=document.currentScript.closest('.prov-calc');
-(${provCalcRuntime.toString()})(root,${cfgJson});
-})();
-</script>
-</section>`;
+  const cfgJson=JSON.stringify(cfg).replace(/</g,"\\u003c");
+  const markup=calcMarkup(state.texts,state.styles).replace(/>\n</g,"><");
+  return `<!-- Provident calculator. CSS: Design settings > Custom CSS. XLSX: replace PASTE_PUBLIC_XLSX_URL_HERE (optional) -->
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<section class="pcalc">${markup}<script>(${RUNTIME_MIN})(document.currentScript.closest(".pcalc"),${cfgJson});</script></section>`;
 }
 
 function blobDownload(blob,name){const u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}

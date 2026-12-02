@@ -26,7 +26,7 @@
    (1280px desktop / 375px mobile) and scaled to fit the frame. */
 .preview-frame{position:relative;overflow:hidden}
 .preview-scale{width:1280px;transform-origin:top left;will-change:transform}
-.preview-scale .prov-calc{width:100%}
+.preview-scale .pcalc{width:100%}
 /* Local preview uses the Provident Branding font for the headline.
    In Teamtailor the headline inherits --company-header-font-family. */
 .preview-scale{--company-header-font-family:'Provident Branding'}
@@ -57,3 +57,13 @@ input:focus,textarea:focus,select:focus{border-color:var(--blue);box-shadow:0 0 
 .style-info{flex:1 1 100%;font-size:11px;font-weight:600;color:var(--muted)}
 .benefits-style{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);display:grid;gap:8px}
 .style-caption{font-size:13px;font-weight:700}
+
+/* Teamtailor size meter */
+.size-meter{display:grid;gap:8px;margin:16px 0 10px}
+.size-row{display:grid;grid-template-columns:150px 1fr auto;align-items:center;gap:10px;font-size:13px;font-weight:700}
+.size-bar{height:8px;border-radius:999px;background:#E9E9E9;overflow:hidden}
+.size-bar span{display:block;height:100%;background:#8CD901}
+.size-row.is-warn .size-bar span{background:#F5A623}
+.size-row.is-over .size-bar span{background:#E0312B}
+.size-row.is-over{color:#E0312B}
+.size-val{font-variant-numeric:tabular-nums;color:var(--muted)}

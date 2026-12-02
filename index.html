@@ -97,6 +97,8 @@
     <button class="button button-secondary" id="downloadCssBtn" type="button">CSS</button>
     <button class="button button-secondary" id="downloadXlsxBtn" type="button">XLSX</button>
   </div>
+  <div class="size-meter" id="sizeMeter" aria-live="polite"></div>
+  <p class="hint">Teamtailor: put <strong>CSS</strong> into Design settings → Custom CSS (or into its own Custom HTML block wrapped in &lt;style&gt;…&lt;/style&gt;) and <strong>HTML</strong> into a Custom HTML block. Limits: 10 KB per block, 20 KB per page.</p>
   <div id="status" class="status"></div>
 </div>
 
@@ -115,7 +117,7 @@
   </div>
   <div class="preview-frame">
     <div class="preview-scale" id="previewScale">
-      <section class="prov-calc" id="previewCalc"></section>
+      <section class="pcalc" id="previewCalc"></section>
     </div>
   </div>
   <div class="preview-footer"><span id="sliderInfo"></span><span id="activeTierInfo"></span></div>

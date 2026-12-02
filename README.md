@@ -440,3 +440,39 @@ Pod výběrem je vidět, jaký HTML tag se použije, jaké písmo a velikost (de
 - Do XLSX se neukládají, protože jsou pevně zapsané v HTML/CSS.
 
 **Oprava:** desktopový Live Preview už nemá zbytečné prázdné místo pod kalkulačkou.
+
+## Version 41 - Teamtailor limity (10 KB na blok / 20 KB na stránku)
+
+**Nový postup vložení do Teamtailoru**
+1. **CSS** vložte jednou do *Design settings → Custom CSS*. Platí pro celý kariérní web a pro všechny trhy, takže se nezapočítává do limitu bloku.
+2. **HTML** vložte do bloku *Custom HTML* na stránce. Má cca 8,7 KB, limit je 10 KB.
+
+**Úpravy CSS kvůli editoru Custom CSS** (hlásil „Chyba syntaxe“)
+- `@container` nahrazeno klasickým `@media (max-width:799px)`. Mobilní rozložení se teď řídí šířkou okna prohlížeče.
+- Přidán mezikrok `@media (max-width:1100px)` se zúženými odsazeními pro tablety a menší notebooky.
+- Odstraněno `clamp()`, jednotky `cqw` a `:where()`.
+- Barvy jsou zapsané přímo, bez CSS proměnných.
+- Export je minifikovaný.
+- Ověřeno proti CSS kontrole editoru Ace (novější i starší CSSLint verze): 0 chyb.
+
+**Zmenšení HTML**
+- JavaScript je minifikovaný. Čitelný zdroj je v `runtime.src.js`, do `app.js` se vkládá minifikovaná verze (`RUNTIME_MIN`).
+- Ikony (checkmark, otazník, křížek) jsou přesunuté do CSS.
+- Knihovna SheetJS se načítá jen tehdy, když je vyplněná URL XLSX souboru.
+
+**V generátoru**
+- V kroku 05 Generate je ukazatel velikosti HTML bloku vůči limitu 10 KB. Při přiblížení se k limitu zežloutne, po překročení zčervená.
+- Live Preview dál přepíná desktop/mobil podle šířky náhledu.
+
+## Version 42 - HTML i CSS pod 10 KB
+
+- **HTML** cca 8,1 KB, **CSS** cca 9,5 KB, celkem cca 17,6 KB. Vejde se do limitu Teamtailoru (10 KB na blok, 20 KB na stránku) i v případě, že CSS není v Design settings, ale ve vlastním bloku.
+- Kratší názvy tříd:
+  - kořen `prov-calc` → `pcalc`,
+  - `prov-calc__*` → `pc-*`,
+  - typografie `pc-type-*` → `pt-*`, řezy `pc-w-*` → `pw-*`.
+- Typografická pravidla jsou seskupená a odstraněné jsou duplicitní deklarace písma (velikost a řez řídí jen třídy `pt-*`/`pw-*`).
+- Ikona otazníku a křížek jsou kreslené znaky v CSS, checkmark zůstává jako malé SVG v CSS.
+- Exportované CSS je na jednom řádku (minifikované). Prošlo kontrolou CSS v editoru Ace: 0 chyb.
+- Ukazatel velikosti v kroku 05 hlídá HTML blok, CSS blok i součet za stránku.
+- **Pozor při aktualizaci:** staré HTML (v40 a starší) používá původní názvy tříd. HTML i CSS proto nahraďte vždy společně.
